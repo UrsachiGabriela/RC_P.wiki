@@ -204,14 +204,14 @@ directorul curent *
 
 *   *
 
-* Pentru analiza și validarea secvențelor de comunicatie, aplicația
+*Pentru analiza și validarea secvențelor de comunicatie, aplicația
 stochează informații despre pachetele trimise/receptionate într-un
 fișier log.*
 
-*   Limbajul de programare utilizat este Python 3 (IDE: IntelliJ) ,
+*Limbajul de programare utilizat este Python 3 (IDE: IntelliJ) ,
 iar pentru accesul la stiva de comunicație se folosește modulul socket.*
 
-*   Pentru a permite demonstrarea modurilor de funcționare a
+*Pentru a permite demonstrarea modurilor de funcționare a
 browser-ului de fișiere, exista o interfata grafica realizata in
 Tkinter.*
 
