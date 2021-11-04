@@ -5,7 +5,7 @@
 == *_INTRODUCERE_*
 
 *           CoAP (Constrained Application Protocol)  este un protocol
-web de transfer definit în standardul RFC 7252 și conceput pentru a
+web de transfer definit în standardul https://datatracker.ietf.org/doc/html/rfc7252[RFC 7252] și conceput pentru a
 permite dispozitivelor limitate din punct de vedere al resurselor să se
 alăture IoT.  Acest protocol este, în general, utilizat pentru aplicatii
 M2M (ex: dispozitive de energie inteligentă și automatizarea cladirilor)
@@ -24,7 +24,7 @@ serviciu de comunicatie fără conexiune  printr-o rețea cu comutare de
 pachete.*
 
 *UDP (User Datagram Protocol) este un protocol de nivel transport ,
-definit în RFC 768. Fiind un protocol orientat spre tranzacții, acesta
+definit în https://datatracker.ietf.org/doc/html/rfc0768[RFC 768]. Fiind un protocol orientat spre tranzacții, acesta
 asigura integritatea datelor, dar livrarea și protectia împotriva
 duplicatelor nu sunt garantate.*
 
