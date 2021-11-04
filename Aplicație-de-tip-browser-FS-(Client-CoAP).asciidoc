@@ -1,0 +1,237 @@
+= *_APLICAȚIE  DE  TIP  BROWSER  FS (CLIENT CoAP)_*
+
+
+
+== *_INTRODUCERE_*
+
+*           CoAP (Constrained Application Protocol)  este un protocol
+web de transfer definit în standardul RFC 7252 și conceput pentru a
+permite dispozitivelor limitate din punct de vedere al resurselor să se
+alăture IoT.  Acest protocol este, în general, utilizat pentru aplicatii
+M2M (ex: dispozitive de energie inteligentă și automatizarea cladirilor)
+, avand la baza un model de tip client-server. Clientul trimite o
+solicitare, iar serverul returnează un răspuns. *
+
+*M2M (machine-to-machine) este o tehnologie ce permite obiectelor
+fizice conectarea la internet și comunicarea informațiilor.
+(https://youtu.be/UTTv9wesbao)*
+
+*Modelul de mesagerie CoAP se bazează pe schimbul de mesaje
+prin datagrame UDP .*
+
+*Datagramele sunt definite ca unități de transfer ce oferă un
+serviciu de comunicatie fără conexiune  printr-o rețea cu comutare de
+pachete.*
+
+*UDP (User Datagram Protocol) este un protocol de nivel transport ,
+definit în RFC 768. Fiind un protocol orientat spre tranzacții, acesta
+asigura integritatea datelor, dar livrarea și protectia împotriva
+duplicatelor nu sunt garantate.*
+
+*          *
+
+*Principalele caracteristici includ:*
+
+* {blank}
++
+____
+*_schimbul asincron de mesaje_*
+____
+* {blank}
++
+____
+*_îndeplinirea cerințelor M2M_*
+____
+* {blank}
++
+____
+*_overhead scăzut_*
+____
+* {blank}
++
+____
+*_capabilitati de caching : reutilizarea unor răspunsuri stocate in
+cache pentru a răspunde la o solicitare curenta ; aceasta capabilitate
+nu depinde de solicitare, ci de codul de răspuns_*
+____
+
+* *
+
+* *
+
+== *_FORMAT MESAJE_*
+
+*           Mesajele sunt codate în format binar. Exista un header de
+dimensiune fixa (4 octeți), urmat de o variabila Token, apoi de Options,
+după care urmează mesajul propriu-zis (payload). Acest format este
+valabil atat pentru mesajele de tip cerere, cât și pentru răspuns.*
+
+*CoAP Header*
+
+
+[cols=",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",options="header",]
+|===
+|*Offsets* |*Octet* 8+|*0* 8+|*1* 8+|*2* 8+|*3* 
+
+|*Octet* |*Bit* |*0* |*1* |*2* |*3* |*4* |*5* |*6* |*7* |*8* |*9* |*10*|*11* |*12* |*13* |*14* |*15* |*16* |*17* |*18* |*19* |*20* |*21* |*22*|*23* |*24*|*25* |*26* |*27* |*28* |*29* |*30* |*31*
+
+|*4* |*32* 2+|VER 2+|Type 4+|Token Length 8+|Request/Response Code 16+|Message ID 
+
+
+|*8* |*64* 32.2+|*Token(0-8 bytes)* 
+
+|*12* |*96* 
+
+|*16* |*128* 32+|*Options(If Available)* 
+
+|*20* |*160* |1 |1 |1 |1 |1 |1 |1 |1 24+|Payload**(If Available)** 
+|===
+
+* *VER ( 2 biti )  -> indică numarul versiunii de CoAP*
+* *Type ( 2 biti ) ->  indică tipul mesajului pt cerere, respectiv pt
+răspuns*
+
+____
+*Cerere:  *
+
+
+* *0 : Mesaj confirmabil -> se așteaptă de la server un mesaj de tip
+acknowledgement*
+* *1 : Mesaj non-conformabil -> nu se așteaptă un mesaj de confirmare
+din partea server-ului*
+
+
+*Răspuns:*
+
+
+* *2 : Acknowledgement -> răspuns pentru un o cerere de tip mesaj
+confirmabil, ce contine același Message ID ca al cererii*
+* *3 : Reset -> indica faptul ca, deși a fost primită cererea, aceasta
+nu poate fi procesata*
+____
+
+
+* *Token length (4 biti ) -> indică lungimea variabilei Token, care
+poate fi în intervalul 0-8 octeți*
+* *Request/Response Code ( 8 biti ) -> indica daca mesajul este o
+cerere, un răspuns sau este un mesaj gol:*
+
+____
+* *primii 3 biți sunt folositi pt a forma clasa*
+* *urmatorii 5 biti formeaza codul : in contextul unei cereri , acest
+camp  indica metodele* *cererii;*
+____
+
+* *Message ID (16 biti) -> camp folosit pentru a detecta mesajele
+duplicate și pentru a stabili corespondența Acknowledgement/Reset cu
+mesajele de tip Confirmable/Non-confirmable*
+* *Token -> un camp optional ( lipsa acestei opțiuni va fi indicată de o
+valoare nulă în  Token length);*
+
+____
+*-> utilizat ca un identificator în contextul unor cereri concurente;*
+
+*-> atunci cand acest camp este gol se indica faptul ca cererile sunt
+seriale*
+____
+
+* *Options:  -> camp optional; dacă nu este definită nicio opțiune, nu
+trebuie inclusă de transmițător și va fi tratată drept opțiune
+necunoscută de către destinatar; *
+* *Payload  -> mesajul propriu-zis*
+
+* *
+
+== *_SCOP PROIECT _*
+
+*Scopul acestui proiect este implementarea unui client CoAP, care
+trimite către server cereri specifice unui browser File System. De
+asemenea, va fi realizată conexiunea la server și accesarea unui sistem
+de fișiere la distanță.*
+
+
+
+
+
+
+== *_IMPLEMENTARE_*
+
+*Aplicația suporta atat mecanismul de comunicatie cu confirmare, cât și
+fără confirmare.*
+
+*Cererile vor ajunge la server prin mesaje de format  JSON . Pentru
+transmiterea acestora, este implementat un număr de coduri relevante în
+contextul unui browser FS (client) , dupa cum urmeaza:*
+
+
+*o codul 0.00  -> mesaj fără conținut (EMPTY) : Token length va fi setat
+pe 0, iar dupa campul Message ID nu trebuie sa existe octeți de date;*
+
+*o codul 0.01 -> metoda GET : specifica o anumită reprezentare a
+informației răspuns, corespunzătoare cererii trimise;*
+____
+*           Pentru aceasta metoda va exista cererea “list” ,care
+determina afisarea continutului unui director selectat.    *
+____
+
+*o codul 0.02 -> metoda POST : efectuează modificări la nivelul
+server-ului ( create / update)*
+____
+
+*           Cererile trimise prin intermediul POST:*
+
+* *create_dir - creare director ; *
+* *create_file - creare fișier gol;*
+* *open - deschidere si editare conținut fișier;  *
+* *save - salvare conținut fișier ;  *
+* *delete - ștergere director sau fișier ;*
+* *rename - redenumire fișier/director;*
+* *move - mutare fișier/director ;*
+* *cd - navigare spre un director dat; *
+* *dir_back - navigare un director înapoi ;*
+
+____
+*o codul 0.08 -> metoda SEARCH : metoda noua, adaugata in contextual
+temei aplicatiei; aceasta determina o căutare a unui director/fișier în
+directorul curent *
+
+
+*   *
+
+*Pentru analiza și validarea secvențelor de comunicatie, aplicația
+stochează informații despre pachetele trimise/receptionate într-un
+fișier log.*
+
+*     Limbajul de programare utilizat este Python 3 (IDE: IntelliJ) ,
+iar pentru accesul la stiva de comunicație se folosește modulul socket.*
+
+*     Pentru a permite demonstrarea modurilor de funcționare a
+browser-ului de fișiere, exista o interfata grafica realizata in
+Tkinter.*
+
+== *_BIBLIOGRAFIE_*
+
+*          
+https://en.wikipedia.org/wiki/Constrained_Application_Protocol*
+
+*           https://datatracker.ietf.org/doc/html/rfc7252*
+
+*           https://tools.ietf.org/id/draft-ietf-core-coap-09.html*
+
+*          
+https://www.iotforall.com/coap-a-smart-solution-enabling-m2m-applications*
+
+*          
+https://radiocrafts.com/technologies/coap-constrained-application-protocol/*
+
+*          
+https://en.wikipedia.org/wiki/User_Datagram_Protocol#UDP_datagram_structure[https://en.wikipedia.org/wiki/User_Datagram_Protocol]*
+
+*           
+https://datatracker.ietf.org/doc/html/rfc768*
+
+https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#codes
+
+* *
+
+* *
