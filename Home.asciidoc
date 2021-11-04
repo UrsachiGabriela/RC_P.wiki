@@ -1,0 +1,13 @@
+Universitatea Tehnică "Gheorghe Asachi" Iași, Facultatea de Automatică și Calculatoare
+
+Rețele de Calculatoare - Proiect
+
+APLICAȚIE  DE  TIP  BROWSER  FS (CLIENT CoAP)
+
+Proiect realizat de:
+Azamfirei Arina
+Ursachi Gabriela 
+
+
+Profesor coordonator:
+Nicolae-Alexandru Botezatu
