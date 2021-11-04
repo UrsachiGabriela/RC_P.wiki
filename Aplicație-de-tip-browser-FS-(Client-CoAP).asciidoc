@@ -142,6 +142,9 @@ necunoscută de către destinatar; *
 
 * *
 
+* *
+
+
 == *_SCOP PROIECT _*
 
 *Scopul acestui proiect este implementarea unui client CoAP, care
@@ -153,6 +156,9 @@ de fișiere la distanță.*
 
 
 
+* *
+
+* *
 
 == *_IMPLEMENTARE_*
 
@@ -209,7 +215,11 @@ iar pentru accesul la stiva de comunicație se folosește modulul socket.*
 browser-ului de fișiere, exista o interfata grafica realizata in
 Tkinter.*
 
-== *_BIBLIOGRAFIE_*
+
+* *
+
+* *
+ *_BIBLIOGRAFIE_*
 
 *          
 https://en.wikipedia.org/wiki/Constrained_Application_Protocol*
