@@ -204,7 +204,7 @@ directorul curent *
 
 *   *
 
-*Pentru analiza și validarea secvențelor de comunicatie, aplicația
+*   Pentru analiza și validarea secvențelor de comunicatie, aplicația
 stochează informații despre pachetele trimise/receptionate într-un
 fișier log.*
 
