@@ -197,7 +197,7 @@ ____
 * *dir_back - navigare un director înapoi ;*
 
 ____
-*o codul 0.08 -> metoda SEARCH : metoda noua, adaugata in contextual
+*o codul 0.08 -> metoda SEARCH : metoda noua, adaugata in contextul
 temei aplicatiei; aceasta determina o căutare a unui director/fișier în
 directorul curent *
 
