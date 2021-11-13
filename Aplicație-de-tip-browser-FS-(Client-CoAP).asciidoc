@@ -90,7 +90,7 @@ valabil atat pentru mesajele de tip cerere, cât și pentru răspuns.*
 * *Type ( 2 biti ) ->  indică tipul mesajului*
 
 ____
-*Cerere:  *
+
 
 
 * *0 : Mesaj confirmabil -> se așteaptă de la server un mesaj de tip
@@ -98,8 +98,6 @@ acknowledgement*
 * *1 : Mesaj non-conformabil -> nu se așteaptă un mesaj de confirmare
 din partea server-ului*
 
-
-*Răspuns:*
 
 
 * *2 : Acknowledgement -> confirmarea primirii unei cereri* 
