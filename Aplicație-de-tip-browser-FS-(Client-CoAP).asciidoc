@@ -61,9 +61,7 @@ ____
 
 == *_FORMAT MESAJE_*
 
-*           Mesajele sunt codate în format binar. Exista un header de
-dimensiune fixa (4 octeți), urmat de o variabila Token, apoi de Options,
-după care urmează mesajul propriu-zis (payload). Acest format este
+*           Mesajele sunt codate în format binar. Exista un header pe 8 octeti, dintre care primii 4 sunt obligatorii, dupa care urmeaza mesajul propriu-zis (payload). Acest format este
 valabil atat pentru mesajele de tip cerere, cât și pentru răspuns.*
 
 *CoAP Header*
@@ -86,6 +84,7 @@ valabil atat pentru mesajele de tip cerere, cât și pentru răspuns.*
 
 |*20* |*160* |1 |1 |1 |1 |1 |1 |1 |1 24+|Payload**(If Available)** 
 |===
+ FORMAT HEADER
 
 * *VER ( 2 biti )  -> indică numarul versiunii de CoAP*
 * *Type ( 2 biti ) ->  indică tipul mesajului pt cerere, respectiv pt
