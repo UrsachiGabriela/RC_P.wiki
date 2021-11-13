@@ -87,8 +87,7 @@ valabil atat pentru mesajele de tip cerere, cât și pentru răspuns.*
  FORMAT HEADER
 
 * *VER ( 2 biti )  -> indică numarul versiunii de CoAP*
-* *Type ( 2 biti ) ->  indică tipul mesajului pt cerere, respectiv pt
-răspuns*
+* *Type ( 2 biti ) ->  indică tipul mesajului*
 
 ____
 *Cerere:  *
@@ -103,8 +102,7 @@ din partea server-ului*
 *Răspuns:*
 
 
-* *2 : Acknowledgement -> răspuns pentru un o cerere de tip mesaj
-confirmabil, ce contine același Message ID ca al cererii*
+* *2 : Acknowledgement -> confirmarea primirii unei cereri* 
 * *3 : Reset -> indica faptul ca, deși a fost primită cererea, aceasta
 nu poate fi procesata*
 ____
