@@ -120,7 +120,7 @@ ____
 * *Message ID (16 biti) -> camp folosit pentru a detecta mesajele
 duplicate și pentru a stabili corespondența Acknowledgement/Reset cu
 mesajele de tip Confirmable/Non-confirmable*
-* *Token -> un camp optional ( lipsa acestei opțiuni va fi indicată de o
+* *Token -> camp folosit pentru a face corespondenta intre cerere si raspunsul primit de la server ( lipsa acestei opțiuni va fi indicată de o
 valoare nulă în  Token length);*
 
 ____
@@ -181,15 +181,15 @@ ____
 
 *           Cererile trimise prin intermediul POST:*
 
-* *create_dir - creare director ; *
-* *create_file - creare fișier gol;*
+
+* *create - creare director/fisier gol;*
 * *open - deschidere si editare conținut fișier;  *
 * *save - salvare conținut fișier ;  *
 * *delete - ștergere director sau fișier ;*
 * *rename - redenumire fișier/director;*
 * *move - mutare fișier/director ;*
-* *cd - navigare spre un director dat; *
-* *dir_back - navigare un director înapoi ;*
+* *cd - navigare spre un director dat (se trimite la server comanda open) *
+* *dir_back - navigare un director înapoi (se trimite la server utilizeaza comanda open) ;*
 
 ____
 *o codul 0.08 -> metoda SEARCH : metoda noua, adaugata in contextul
