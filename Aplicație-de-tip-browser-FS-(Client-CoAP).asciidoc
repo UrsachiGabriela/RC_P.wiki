@@ -148,15 +148,15 @@ necunoscută de către destinatar; *
 == *_SCHIMB DE MESAJE _*
 image::https://github.com/UrsachiGabriela/RC_P/blob/main/comm1.PNG[comm1]
 
-* *
+
 
 image::https://github.com/UrsachiGabriela/RC_P/blob/main/comm2.PNG[comm2]
 
-* *
+
 
 image::https://github.com/UrsachiGabriela/RC_P/blob/main/comm3.PNG[comm3]
 
-* *
+
 
 image::https://github.com/UrsachiGabriela/RC_P/blob/main/comm4.PNG[comm4]
 
@@ -227,6 +227,9 @@ directorul curent *
 *Pentru analiza și validarea secvențelor de comunicatie, aplicația
 stochează informații despre pachetele trimise/receptionate într-un
 fișier log.*
+
+image::https://github.com/UrsachiGabriela/RC_P/blob/main/log.PNG[log]
+
 
 *Limbajul de programare utilizat este Python 3 (IDE: IntelliJ) ,
 iar pentru accesul la stiva de comunicație se folosește modulul socket.*
