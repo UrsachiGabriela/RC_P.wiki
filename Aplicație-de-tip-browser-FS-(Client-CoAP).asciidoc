@@ -235,6 +235,12 @@ fișier log.*
 image::https://github.com/UrsachiGabriela/RC_P/blob/main/log.PNG[log]
 
 
+
+*   *
+Captura Wireshark
+image::https://github.com/UrsachiGabriela/RC_P/blob/main/wireshark.PNG[w]
+
+
 *Limbajul de programare utilizat este Python 3 (IDE: IntelliJ) ,
 iar pentru accesul la stiva de comunicație se folosește modulul socket.*
 
