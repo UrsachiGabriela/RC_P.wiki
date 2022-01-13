@@ -223,7 +223,7 @@ directorul curent *
 
 *   *
 
-Diagrama de secventa *
+Diagrama de secventa 
 
 *   *
 image::https://github.com/UrsachiGabriela/RC_P/blob/main/diagram.png[diagram]
