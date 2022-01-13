@@ -145,6 +145,14 @@ necunoscută de către destinatar; *
 * *
 
 
+== *_SCHIMB DE MESAJE _*
+
+
+
+* *
+
+* *
+
 == *_SCOP PROIECT _*
 
 *Scopul acestui proiect este implementarea unui client CoAP, care
