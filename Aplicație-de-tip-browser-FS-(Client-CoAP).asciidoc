@@ -240,7 +240,11 @@ https://en.wikipedia.org/wiki/User_Datagram_Protocol#UDP_datagram_structure[http
 *           
 https://datatracker.ietf.org/doc/html/rfc768*
 
+*
 https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#codes
+
+*
+https://online.visual-paradigm.com/app/diagrams/#diagram:proj=0&type=SequenceDiagram&width=11&height=8.5&unit=inch
 
 * *
 
