@@ -236,7 +236,7 @@ image::https://github.com/UrsachiGabriela/RC_P/blob/main/log.PNG[log]
 
 
 
-*   *
+
 Captura Wireshark
 image::https://github.com/UrsachiGabriela/RC_P/blob/main/wireshark.PNG[w]
 
