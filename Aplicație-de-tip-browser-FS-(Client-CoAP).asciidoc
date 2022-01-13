@@ -238,6 +238,9 @@ iar pentru accesul la stiva de comunicație se folosește modulul socket.*
 browser-ului de fișiere, exista o interfata grafica realizata in
 Tkinter.*
 
+image::https://github.com/UrsachiGabriela/RC_P/blob/main/connection_page.PNG[conn]
+image::https://github.com/UrsachiGabriela/RC_P/blob/main/fs_browser_page.PNG[fsb]
+
 
 * *
 
