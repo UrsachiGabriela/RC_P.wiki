@@ -222,6 +222,7 @@ temei aplicatiei; aceasta determina o căutare a unui director/fișier în
 directorul curent *
 
 
+image::https://github.com/UrsachiGabriela/RC_P/blob/main/diagram.png[diagram]
 *   *
 
 *Pentru analiza și validarea secvențelor de comunicatie, aplicația
