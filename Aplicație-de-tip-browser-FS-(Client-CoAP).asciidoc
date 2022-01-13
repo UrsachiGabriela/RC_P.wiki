@@ -45,7 +45,12 @@ ____
 * {blank}
 +
 ____
-*_overhead scăzut_*
+*_overhead scăzut si parsare simpla_*
+____
+* {blank}
++
+____
+*_capabilitati pentru proxy_*
 ____
 * {blank}
 +
